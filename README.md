@@ -37,6 +37,8 @@ Run `python mods\ConsumablesAndRelics\build.py` to regenerate the combined Lua s
 
 Ten Ring Slots additionally needs a locally obtained player asset and compatible Unreal modding tools. Set `REMNANT2_MODDING_TOOLS` to the directory containing `Character_Master_Player.json` before running its builder. The builder emits a modified JSON file; it does not package or install the asset. The game asset and generated packages are not distributed here.
 
+Run `python build_packages.py <empty-output-directory>` to create experimental source-only archives. See each mod's README for preparation and removal guidance. `check_game_build.py` compares a Steam manifest against a separately verified build ID; no fully compatible build is established, and the check does not run automatically in-game.
+
 ## Developer Notes
 
 Only custom source is stored here. Saves, game assets, third-party mods, and modding tools are excluded. Back up saves locally before testing.

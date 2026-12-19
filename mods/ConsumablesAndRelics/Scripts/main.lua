@@ -103,10 +103,12 @@ local function set_max_stack(itemClass)
         return
     end
 
-    if defaultObject:Has("BaseMaxQuantity") then
+    local baseMax = defaultObject:Has("BaseMaxQuantity") and tonumber(defaultObject.BaseMaxQuantity)
+    if baseMax and baseMax > 0 and baseMax < TARGET_STACK_SIZE then
         defaultObject:SetPropertyValue("BaseMaxQuantity", TARGET_STACK_SIZE)
     end
-    if defaultObject:Has("MaxStackCount") then
+    local maxStack = defaultObject:Has("MaxStackCount") and tonumber(defaultObject.MaxStackCount)
+    if maxStack and maxStack > 0 and maxStack < TARGET_STACK_SIZE then
         defaultObject:SetPropertyValue("MaxStackCount", TARGET_STACK_SIZE)
     end
     return true
@@ -133,7 +135,7 @@ local function maintain_inventory(inventory)
                 records[className] = record
             end
             record.quantity = record.quantity + quantity_of(entry)
-            if entry.InstanceData then
+            if entry.InstanceData and tonumber(entry.InstanceData.Quantity) then
                 record.instanceData[#record.instanceData + 1] = entry.InstanceData
             end
             local classAddress = itemClass:GetAddress()
@@ -148,11 +150,9 @@ local function maintain_inventory(inventory)
     local toppedUp = 0
     for className, itemClass in pairs(owned) do
         local record = records[className]
-        if record and #record.instanceData > 0 and record.quantity ~= TARGET_STACK_SIZE then
-            record.instanceData[1].Quantity = TARGET_STACK_SIZE
-            for index = 2, #record.instanceData do
-                record.instanceData[index].Quantity = 0
-            end
+        if record and #record.instanceData > 0 and record.quantity < TARGET_STACK_SIZE then
+            local first = record.instanceData[1]
+            first.Quantity = tonumber(first.Quantity) + TARGET_STACK_SIZE - record.quantity
             toppedUp = toppedUp + 1
         elseif record and record.quantity < TARGET_STACK_SIZE then
             inventory:K2_AddItem(itemClass, TARGET_STACK_SIZE - record.quantity, 0, "", false)
@@ -395,10 +395,12 @@ local function set_max_stack(itemClass)
         return
     end
 
-    if defaultObject:Has("BaseMaxQuantity") then
+    local baseMax = defaultObject:Has("BaseMaxQuantity") and tonumber(defaultObject.BaseMaxQuantity)
+    if baseMax and baseMax > 0 and baseMax < TARGET_STACK_SIZE then
         defaultObject:SetPropertyValue("BaseMaxQuantity", TARGET_STACK_SIZE)
     end
-    if defaultObject:Has("MaxStackCount") then
+    local maxStack = defaultObject:Has("MaxStackCount") and tonumber(defaultObject.MaxStackCount)
+    if maxStack and maxStack > 0 and maxStack < TARGET_STACK_SIZE then
         defaultObject:SetPropertyValue("MaxStackCount", TARGET_STACK_SIZE)
     end
     return true
@@ -425,7 +427,7 @@ local function maintain_inventory(inventory)
                 records[className] = record
             end
             record.quantity = record.quantity + quantity_of(entry)
-            if entry.InstanceData then
+            if entry.InstanceData and tonumber(entry.InstanceData.Quantity) then
                 record.instanceData[#record.instanceData + 1] = entry.InstanceData
             end
             local classAddress = itemClass:GetAddress()
@@ -441,11 +443,9 @@ local function maintain_inventory(inventory)
     local toppedUp = 0
     for className, itemClass in pairs(owned) do
         local record = records[className]
-        if record and #record.instanceData > 0 and record.quantity ~= TARGET_STACK_SIZE then
-            record.instanceData[1].Quantity = TARGET_STACK_SIZE
-            for index = 2, #record.instanceData do
-                record.instanceData[index].Quantity = 0
-            end
+        if record and #record.instanceData > 0 and record.quantity < TARGET_STACK_SIZE then
+            local first = record.instanceData[1]
+            first.Quantity = tonumber(first.Quantity) + TARGET_STACK_SIZE - record.quantity
             toppedUp = toppedUp + 1
         elseif record and record.quantity < TARGET_STACK_SIZE then
             inventory:K2_AddItem(itemClass, TARGET_STACK_SIZE - record.quantity, 0, "", false)
@@ -624,10 +624,12 @@ local function set_max_stack(itemClass)
         return
     end
 
-    if defaultObject:Has("BaseMaxQuantity") then
+    local baseMax = defaultObject:Has("BaseMaxQuantity") and tonumber(defaultObject.BaseMaxQuantity)
+    if baseMax and baseMax > 0 and baseMax < TARGET_STACK_SIZE then
         defaultObject:SetPropertyValue("BaseMaxQuantity", TARGET_STACK_SIZE)
     end
-    if defaultObject:Has("MaxStackCount") then
+    local maxStack = defaultObject:Has("MaxStackCount") and tonumber(defaultObject.MaxStackCount)
+    if maxStack and maxStack > 0 and maxStack < TARGET_STACK_SIZE then
         defaultObject:SetPropertyValue("MaxStackCount", TARGET_STACK_SIZE)
     end
     return true
@@ -654,7 +656,7 @@ local function maintain_inventory(inventory)
                 records[className] = record
             end
             record.quantity = record.quantity + quantity_of(entry)
-            if entry.InstanceData then
+            if entry.InstanceData and tonumber(entry.InstanceData.Quantity) then
                 record.instanceData[#record.instanceData + 1] = entry.InstanceData
             end
             local classAddress = itemClass:GetAddress()
@@ -670,11 +672,9 @@ local function maintain_inventory(inventory)
     local toppedUp = 0
     for className, itemClass in pairs(owned) do
         local record = records[className]
-        if record and #record.instanceData > 0 and record.quantity ~= TARGET_STACK_SIZE then
-            record.instanceData[1].Quantity = TARGET_STACK_SIZE
-            for index = 2, #record.instanceData do
-                record.instanceData[index].Quantity = 0
-            end
+        if record and #record.instanceData > 0 and record.quantity < TARGET_STACK_SIZE then
+            local first = record.instanceData[1]
+            first.Quantity = tonumber(first.Quantity) + TARGET_STACK_SIZE - record.quantity
             toppedUp = toppedUp + 1
         elseif record and record.quantity < TARGET_STACK_SIZE then
             inventory:K2_AddItem(
