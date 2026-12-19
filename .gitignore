@@ -1,0 +1,13 @@
+# Keep game files, saves, logs, archives, and local build artifacts out.
+*.sav
+*.bak
+*.log
+*.zip
+*.pak
+*.utoc
+*.ucas
+*.uasset
+*.uexp
+*.usmap
+*.json
+__pycache__/
