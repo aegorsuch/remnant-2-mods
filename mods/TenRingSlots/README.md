@@ -26,6 +26,7 @@ effects remain unverified. Do not use this mod on a save you cannot restore.
 
 Keep both components enabled. Back up the current save separately, unequip
 every extra ring, and verify all extra slots are empty after a restart before
-disabling either component. Removal and re-equipping are not yet verified,
-so if any step fails or is uncertain, keep both components enabled and
-restore a known-good pre-mod save instead. Do not delete the only backup.
+disabling either component. One extra ring was removed and re-equipped in
+testing; multi-slot removal is not verified. If any step fails or is uncertain,
+keep both components enabled and restore a known-good pre-mod save instead.
+Do not delete the only backup.

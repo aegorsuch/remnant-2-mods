@@ -9,7 +9,7 @@ Two experimental mod bundles:
 
 ## Status
 
-Work in progress; not a ready-to-install release. On December 19, 2026, all ten ring IDs survived a restart, six added ring widgets appeared, and several ring actions were active. Loadouts, multiplayer, multi-slot removal and re-equipping, and all conditional effects remain unverified. The ten-ring asset package is excluded; keep the existing separate ring package and UI enabled while extra rings are equipped.
+Work in progress; not a ready-to-install release. On December 19, 2026, all ten ring IDs survived a restart, six added ring widgets appeared, and several ring actions were active. The user also removed and re-equipped one extra ring and reported the other nine remained equipped. Loadouts, multiplayer, multi-slot removal and re-equipping, and all conditional effects remain unverified. The ten-ring asset package is excluded; keep the existing separate ring package and UI enabled while extra rings are equipped.
 
 The consolidated consumables script was tested in-game on December 19, 2026: consuming Antidote restored its quantity to three, corrosion resistance increased from 20 to 35, and active-item markers appeared. A one-shot test reduced relic charges from three to two, and the mod restored them to three. After a restart, ten concoction actions were active, including Mudtooth's Elixir and Sacred Lakewater, with an XP modifier of 15 and grey-health regeneration of about 2.2. Not all effects or multiplayer behavior were verified. Do not run the script alongside its original component mods: that would duplicate their effects and hooks. Concoction changes may persist after mod removal.
 
