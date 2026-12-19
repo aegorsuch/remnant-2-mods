@@ -1,7 +1,12 @@
+import argparse
 import copy
 import json
 import os
 from pathlib import Path
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--with-amulets", action="store_true", help="add four experimental amulet slots")
+args = parser.parse_args()
 
 root = Path(os.environ["REMNANT2_MODDING_TOOLS"])
 asset = json.loads((root / "Character_Master_Player.json").read_text(encoding="utf-8-sig"))
@@ -27,6 +32,19 @@ for suffix in range(5, 11):
     next(p for p in extra["Value"] if p["Name"] == "NameID")["Value"] = name
     slots.append(extra)
 
-target = root / "Character_Master_Player_TenRings.json"
+if args.with_amulets:
+    if slot_name(slots[6]) != "Amulet" or "Amulet" not in asset["NameMap"]:
+        raise ValueError("Unexpected original amulet slot")
+    for suffix in range(2, 6):
+        name = f"Amulet_{suffix}"
+        if name in asset["NameMap"]:
+            raise ValueError(f"Unexpected base name: {name}")
+        extra = copy.deepcopy(slots[6])
+        extra["Name"] = str(len(slots))
+        next(p for p in extra["Value"] if p["Name"] == "NameID")["Value"] = name
+        slots.append(extra)
+
+filename = "Character_Master_Player_TenRings_FiveAmulets.json" if args.with_amulets else "Character_Master_Player_TenRings.json"
+target = root / filename
 target.write_text(json.dumps(asset, ensure_ascii=False, indent=2), encoding="utf-8")
 print(f"Wrote {target}")
