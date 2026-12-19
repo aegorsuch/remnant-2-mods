@@ -11,3 +11,10 @@
 *.usmap
 *.json
 __pycache__/
+
+# Authorized modified player asset and matching experimental package.
+!mods/TenRingSlots/assets/TenRingsSixAmulets_P.pak
+!mods/TenRingSlots/assets/TenRingsSixAmulets_P.ucas
+!mods/TenRingSlots/assets/TenRingsSixAmulets_P.utoc
+!mods/TenRingSlots/assets/source/Character_Master_Player.uasset
+!mods/TenRingSlots/assets/source/Character_Master_Player.uexp
